@@ -248,7 +248,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
+      z-index: 999;
     }
 
     .modal-backdrop.open {
@@ -320,7 +320,7 @@
 <body>
   <header>
     <a href="#" class="brand">
-      <img src="1796153158926.png l" alt="ZYORA Logo" onerror="this.style.display='none'" />
+      <img src="1796153158926.png" alt="ZYORA Logo" onerror="this.style.display='none'" />
       <div>
         <div class="brand-title">ZYORA</div>
         <div class="brand-sub">Paris | London</div>
@@ -328,7 +328,7 @@
     </a>
 
     <div class="header-actions">
-      <button class="btn btn-gold" onclick="openModal()">+ ADD PERFUME</button>
+      <button type="button" id="addPerfumeBtn" class="btn btn-gold">+ ADD PERFUME</button>
       <a class="btn btn-outline" href="https://wa.me/918652470566" target="_blank">WhatsApp</a>
       <a class="btn btn-outline" href="https://instagram.com/zyora_perfume.9" target="_blank">@zyora_perfume.9</a>
     </div>
@@ -365,11 +365,11 @@
           <input id="pNotes" type="text" placeholder="e.g., Agarwood, Amber, Vanilla • 50ml" />
         </div>
         <div class="field">
-          <label for="pImage">Image URL or Filename (default:1796153158926.png  )</label>
+          <label for="pImage">Image URL or Filename (default: 1796153158926.png)</label>
           <input id="pImage" type="text" placeholder="1796153158926.png" />
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+          <button type="button" id="cancelModalBtn" class="btn btn-outline">Cancel</button>
           <button type="submit" class="btn btn-gold">Save Perfume</button>
         </div>
       </form>
@@ -387,10 +387,144 @@
   <script>
     const STORAGE_KEY = "zyora_perfumes_v1";
     const WHATSAPP_NUMBER = "918652470566";
+    const DEFAULT_IMAGE = "1796153158926.png";
 
     const defaultPerfumes = [
       {
         id: 1,
         name: "ZYORA Noir Oud",
         price: 1499,
-        notes: "
+        notes: "Smoky Oud, Dark Rose, Amber • 50ml",
+        image: DEFAULT_IMAGE
+      },
+      {
+        id: 2,
+        name: "ZYORA Velvet Amber",
+        price: 1299,
+        notes: "Warm Amber, Tonka Bean, Musk • 50ml",
+        image: DEFAULT_IMAGE
+      },
+      {
+        id: 3,
+        name: "ZYORA Royal Citrus",
+        price: 1199,
+        notes: "Bergamot, Neroli, Cedarwood • 50ml",
+        image: DEFAULT_IMAGE
+      }
+    ];
+
+    function loadPerfumes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultPerfumes));
+      return defaultPerfumes;
+    }
+
+    function savePerfumes(items) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function renderPerfumes() {
+      const grid = document.getElementById("productGrid");
+      const items = loadPerfumes();
+
+      grid.innerHTML = items
+        .map((item) => {
+          const msg = encodeURIComponent(
+            `Hello ZYORA, I want to order: ${item.name} (₹${item.price})`
+          );
+          const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+          const imgSrc = item.image && item.image.trim() ? item.image.trim() : DEFAULT_IMAGE;
+
+          return `
+            <div class="card">
+              <div>
+                <div class="card-img">
+                  <img src="${imgSrc}" alt="${item.name}" onerror="this.src='${DEFAULT_IMAGE}'" />
+                </div>
+                <div class="card-title" style="margin-top:12px;">${item.name}</div>
+                <div class="card-notes">${item.notes || "Luxury Fragrance"}</div>
+                <div class="card-price">₹${Number(item.price).toLocaleString("en-IN")}</div>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-gold" href="${waLink}" target="_blank">Order on WhatsApp</a>
+                <button type="button" class="btn btn-del" onclick="deletePerfume(${item.id})">Delete</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function openModal() {
+      const modal = document.getElementById("addModal");
+      if (modal) modal.classList.add("open");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("addModal");
+      const form = document.getElementById("perfumeForm");
+      if (modal) modal.classList.remove("open");
+      if (form) form.reset();
+    }
+
+    function deletePerfume(id) {
+      const updated = loadPerfumes().filter((p) => p.id !== id);
+      savePerfumes(updated);
+      renderPerfumes();
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const addBtn = document.getElementById("addPerfumeBtn");
+      const cancelBtn = document.getElementById("cancelModalBtn");
+      const modal = document.getElementById("addModal");
+      const form = document.getElementById("perfumeForm");
+
+      if (addBtn) {
+        addBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          openModal();
+        });
+      }
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", closeModal);
+      }
+
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("pName").value.trim();
+          const price = Number(document.getElementById("pPrice").value);
+          const notes = document.getElementById("pNotes").value.trim();
+          const image = document.getElementById("pImage").value.trim() || DEFAULT_IMAGE;
+
+          if (!name || !price) return;
+
+          const current = loadPerfumes();
+          current.unshift({
+            id: Date.now(),
+            name,
+            price,
+            notes,
+            image
+          });
+          savePerfumes(current);
+          renderPerfumes();
+          closeModal();
+        });
+      }
+
+      renderPerfumes();
+    });
+  </script>
+</body>
+</html>
