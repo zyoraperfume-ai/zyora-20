@@ -228,7 +228,7 @@
 
     .card-img {
       width: 100%;
-      height: 190px;
+      height: 210px;
       border-radius: 10px;
       background: #0d0d11;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -329,19 +329,19 @@
         <div class="form-grid">
           <div class="field">
             <label for="pName">Perfume Name *</label>
-            <input id="pName" type="text" required placeholder="e.g., ZYORA Oud Royale" />
+            <input id="pName" type="text" required placeholder="e.g., ZYORA Blue Korizone" />
           </div>
           <div class="field">
             <label for="pPrice">Price (₹) *</label>
-            <input id="pPrice" type="number" required min="1" placeholder="e.g., 1499" />
+            <input id="pPrice" type="number" required min="1" placeholder="e.g., 300 or 400" />
           </div>
           <div class="field">
-            <label for="pNotes">Scent Notes / Size</label>
-            <input id="pNotes" type="text" placeholder="e.g., Agarwood, Amber, Vanilla • 50ml" />
+            <label for="pNotes">Scent Notes / ML</label>
+            <input id="pNotes" type="text" placeholder="e.g., 30ml / 50ml • MFG 2026/12/1" />
           </div>
           <div class="field">
             <label for="pImage">Image Filename (default: 1796153158926.png)</label>
-            <input id="pImage" type="text" placeholder="1796153158926.png" />
+            <input id="pImage" type="text" placeholder="IMG_20261203_190950.png" />
           </div>
         </div>
         <div class="panel-actions">
@@ -367,7 +367,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "zyora_perfumes_v1";
+    const STORAGE_KEY = "zyora_perfumes_v6";
     const WHATSAPP_NUMBER = "918652470566";
     const DEFAULT_IMAGE = "1796153158926.png";
 
@@ -388,10 +388,17 @@
       },
       {
         id: 3,
-        name: "ZYORA Royal Citrus",
-        price: 1199,
-        notes: "Bergamot, Neroli, Cedarwood • 50ml",
-        image: DEFAULT_IMAGE
+        name: "ZYORA Blue Korizone",
+        price: 300,
+        notes: "30ml • Luxury Fragrance • MFG 2026/12/1",
+        image: "IMG_20261203_190950.png"
+      },
+      {
+        id: 4,
+        name: "ZYORA Sky oudh",
+        price: 400,
+        notes: "50ml • Luxury Fragrance • MFG 2026/12/01",
+        image: "IMG_20261203_191056.png"
       }
     ];
 
@@ -415,7 +422,7 @@
       grid.innerHTML = items
         .map((item) => {
           const msg = encodeURIComponent(
-            `Hello ZYORA, I want to order: ${item.name} (₹${item.price})`
+            `Hello ZYORA, I want to order: ${item.name} (${item.notes || ""}) - ₹${item.price}`
           );
           const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
           const imgSrc = item.image && item.image.trim() ? item.image.trim() : DEFAULT_IMAGE;
