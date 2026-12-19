@@ -329,11 +329,11 @@
         <div class="form-grid">
           <div class="field">
             <label for="pName">Perfume Name *</label>
-            <input id="pName" type="text" required placeholder="e.g., ZYORA ysl" />
+            <input id="pName" type="text" required placeholder="e.g., ZYORA Red Bull" />
           </div>
           <div class="field">
             <label for="pPrice">Price (₹) *</label>
-            <input id="pPrice" type="number" required min="1" placeholder="e.g., 300" />
+            <input id="pPrice" type="number" required min="1" placeholder="e.g., 350 or 550" />
           </div>
           <div class="field">
             <label for="pNotes">Scent Notes / ML</label>
@@ -341,7 +341,7 @@
           </div>
           <div class="field">
             <label for="pImage">Image Filename (default: 1796153158926.png)</label>
-            <input id="pImage" type="text" placeholder="IMG-20261209-WA0004.jpg" />
+            <input id="pImage" type="text" placeholder="Screenshot_2026-12-19-12-32-19-56_1c337646f29875672b5a61192b9010f9.jpg" />
           </div>
         </div>
         <div class="panel-actions">
@@ -367,7 +367,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "zyora_perfumes_v17";
+    const STORAGE_KEY = "zyora_perfumes_v18";
     const WHATSAPP_NUMBER = "918652470566";
     const DEFAULT_IMAGE = "1796153158926.png";
 
@@ -394,7 +394,13 @@
       { id: 20, name: "ZYORA Sea Blue", price: 300, notes: "30ml • Luxury Perfum", image: "IMG-20261209-WA0007.jpg" },
       { id: 21, name: "ZYORA Sea Blue", price: 500, notes: "50ml • Luxury Perfum", image: "IMG-20261209-WA0007.jpg" },
       { id: 22, name: "ZYORA White Loc", price: 250, notes: "30ml • Luxury Perfum", image: "IMG-20261209-WA0008.jpg" },
-      { id: 23, name: "ZYORA White Loc", price: 500, notes: "50ml • Luxury Perfum", image: "IMG-20261209-WA0008.jpg" }
+      { id: 23, name: "ZYORA White Loc", price: 500, notes: "50ml • Luxury Perfum", image: "IMG-20261209-WA0008.jpg" },
+      { id: 24, name: "ZYORA Red Bull", price: 350, notes: "30ml • Luxury Perfum", image: "Screenshot_2026-12-19-12-32-19-56_1c337646f29875672b5a61192b9010f9.jpg" },
+      { id: 25, name: "ZYORA Red Bull", price: 550, notes: "50ml • Luxury Perfum", image: "Screenshot_2026-12-19-12-32-19-56_1c337646f29875672b5a61192b9010f9.jpg" },
+      { id: 26, name: "ZYORA Strawberry", price: 300, notes: "30ml • Luxury Perfume", image: "Screenshot_2026-12-19-12-32-28-47_1c337646f29875672b5a61192b9010f9.jpg" },
+      { id: 27, name: "ZYORA Strawberry", price: 550, notes: "50ml • Luxury Perfume", image: "Screenshot_2026-12-19-12-32-28-47_1c337646f29875672b5a61192b9010f9.jpg" },
+      { id: 28, name: "ZYORA Turkish Oudh", price: 300, notes: "30ml • Luxury Perfumes", image: "Screenshot_2026-12-19-12-32-38-19_1c337646f29875672b5a61192b9010f9.jpg" },
+      { id: 29, name: "ZYORA Turkish Oudh", price: 550, notes: "50ml • Luxury Perfumes", image: "Screenshot_2026-12-19-12-32-38-19_1c337646f29875672b5a61192b9010f9.jpg" }
     ];
 
     function loadPerfumes() {
